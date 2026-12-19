@@ -1,0 +1,597 @@
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Thin dark scrollbar for the sidebar. */
+.sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #334155 transparent;
+}
+
+.sidebar-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 9999px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Animated UI helpers. */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes growBar {
+  from {
+    width: 0;
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.45s ease-out both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out both;
+}
+
+.animate-grow-bar {
+  animation: growBar 0.9s ease-out both;
+}
+
+.animate-pop {
+  animation: popIn 0.25s ease-out both;
+}
+
+/* ---------- Dark theme ----------
+   The ThemeContext adds the "dark" class to the html element.
+   These rules change the common light colors, so every page turns dark. */
+
+.dark body {
+  background-color: #070d18;
+  color: #e8eef8;
+}
+
+.dark .bg-white,
+.dark .bg-white\/90 {
+  background-color: #101a2b;
+}
+
+.dark .bg-slate-100 {
+  background-color: #070d18;
+}
+
+.dark .bg-slate-50 {
+  background-color: #16223a;
+}
+
+.dark .bg-slate-200 {
+  background-color: #26324a;
+}
+
+.dark .bg-slate-300 {
+  background-color: #33415c;
+}
+
+.dark .text-slate-900,
+.dark .text-slate-800 {
+  color: #e8eef8;
+}
+
+.dark .text-slate-300 {
+  color: #cbd5e1;
+}
+
+.dark .text-slate-700 {
+  color: #d5dfee;
+}
+
+.dark .text-slate-600 {
+  color: #b6c3d7;
+}
+
+.dark .text-slate-500 {
+  color: #93a2b8;
+}
+
+.dark .text-slate-400 {
+  color: #8595ab;
+}
+
+.dark .border-slate-200 {
+  border-color: #26324a;
+}
+
+.dark .border-slate-100 {
+  border-color: #1d283c;
+}
+
+.dark .border-slate-300 {
+  border-color: #33415c;
+}
+
+.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #1d283c;
+}
+
+.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #26324a;
+}
+
+.dark input,
+.dark select,
+.dark textarea {
+  background-color: #0c1526;
+  color: #e8eef8;
+  border-color: #2a3954;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #7d8ca3;
+}
+
+.dark .bg-blue-50,
+.dark .bg-blue-50\/60 {
+  background-color: rgba(59, 130, 246, 0.14);
+}
+
+.dark .bg-blue-100 {
+  background-color: rgba(59, 130, 246, 0.2);
+}
+
+.dark .bg-green-100,
+.dark .bg-green-50 {
+  background-color: rgba(34, 197, 94, 0.16);
+}
+
+.dark .bg-red-50 {
+  background-color: rgba(239, 68, 68, 0.16);
+}
+
+.dark .bg-red-100 {
+  background-color: rgba(239, 68, 68, 0.2);
+}
+
+.dark .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.16);
+}
+
+.dark .bg-orange-100 {
+  background-color: rgba(249, 115, 22, 0.2);
+}
+
+.dark .bg-purple-100 {
+  background-color: rgba(168, 85, 247, 0.2);
+}
+
+.dark .bg-indigo-100 {
+  background-color: rgba(99, 102, 241, 0.2);
+}
+
+.dark .bg-emerald-50 {
+  background-color: rgba(16, 185, 129, 0.16);
+}
+
+.dark .bg-sky-50 {
+  background-color: rgba(14, 165, 233, 0.16);
+}
+
+.dark .text-blue-700 {
+  color: #93c5fd;
+}
+
+.dark .text-blue-600 {
+  color: #7eb6ff;
+}
+
+.dark .text-green-700 {
+  color: #86efac;
+}
+
+.dark .text-red-700 {
+  color: #fca5a5;
+}
+
+.dark .text-amber-800 {
+  color: #fcd34d;
+}
+
+.dark .text-emerald-700 {
+  color: #6ee7b7;
+}
+
+.dark .hover\:bg-slate-50:hover,
+.dark .hover\:bg-slate-50\/80:hover {
+  background-color: #1a2740;
+}
+
+.dark .hover\:bg-white:hover {
+  background-color: #17233a;
+}
+
+.dark .hover\:bg-blue-50:hover {
+  background-color: rgba(59, 130, 246, 0.16);
+}
+
+.dark .hover\:bg-red-50:hover {
+  background-color: rgba(239, 68, 68, 0.16);
+}
+
+.dark .hover\:border-slate-300:hover {
+  border-color: #3a4a68;
+}
+
+.dark .shadow-sm,
+.dark .shadow-md,
+.dark .shadow-lg,
+.dark .shadow-xl {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- Interactive cards (smart hover) ---------- */
+.interactive-card {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+  position: relative;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.interactive-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    500px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(59, 130, 246, 0.16),
+    transparent 42%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.interactive-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.interactive-card:hover::before {
+  opacity: 1;
+}
+
+.interactive-card:hover {
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.14);
+  border-color: #cbd5e1;
+  transform: perspective(900px) rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg)) translateY(-5px);
+}
+
+/* Keep overflow-visible cards (tables) from clipping the glow awkwardly. */
+.interactive-card.overflow-visible {
+  overflow: visible;
+}
+
+.stat-icon {
+  transition: transform 0.3s ease;
+}
+
+.group:hover .stat-icon {
+  transform: scale(1.15) rotate(-6deg);
+}
+
+/* Shimmer on progress bars. */
+.shimmer-bar {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-bar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.45),
+    transparent
+  );
+  animation: shimmer 2.4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  60%, 100% {
+    left: 100%;
+  }
+}
+
+/* Quick action link hover. */
+.quick-action {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease,
+    background-color 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.quick-action::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    220px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(59, 130, 246, 0.18),
+    transparent 50%
+  );
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.quick-action:hover::after {
+  opacity: 1;
+}
+
+.quick-action:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.1);
+}
+
+.quick-action .quick-icon {
+  transition: transform 0.25s ease;
+}
+
+.quick-action:hover .quick-icon {
+  transform: scale(1.2) rotate(-8deg);
+}
+
+/* Soft moving circles in the dashboard welcome banner. */
+.hero-glow {
+  position: absolute;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+  animation: floatGlow 7s ease-in-out infinite;
+}
+
+.hero-glow-1 {
+  width: 220px;
+  height: 220px;
+  top: -90px;
+  right: -50px;
+}
+
+.hero-glow-2 {
+  width: 160px;
+  height: 160px;
+  bottom: -80px;
+  left: 35%;
+  animation-delay: 1.5s;
+}
+
+@keyframes floatGlow {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    transform: translateY(10px) scale(1.08);
+  }
+}
+
+.hero-chip {
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.hero-chip:hover {
+  transform: translateY(-2px);
+}
+
+/* Notification item hover. */
+.notif-item {
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.notif-item:hover {
+  transform: translateX(4px);
+}
+
+/* Table row hover lift. */
+.table-row-hover {
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.table-row-hover:hover {
+  transform: translateX(2px);
+}
+
+/* Pie chart hover pulse. */
+.pie-chart {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pie-chart:hover {
+  transform: scale(1.06);
+  box-shadow: 0 8px 20px rgba(34, 197, 94, 0.25);
+}
+
+/* Monthly bar hover. */
+.month-bar {
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.month-bar:hover {
+  transform: scaleY(1.08);
+  filter: brightness(1.1);
+}
+
+/* Reduced motion: disable interactive transforms. */
+@media (prefers-reduced-motion: reduce) {
+  .interactive-card,
+  .interactive-card:hover,
+  .quick-action,
+  .quick-action:hover,
+  .notif-item,
+  .notif-item:hover,
+  .table-row-hover,
+  .table-row-hover:hover,
+  .pie-chart,
+  .pie-chart:hover,
+  .month-bar,
+  .month-bar:hover,
+  .hero-chip,
+  .hero-chip:hover,
+  .hero-glow {
+    transform: none !important;
+    animation: none !important;
+  }
+}
+
+/* Dark mode for the landing hero background. */
+.dark .landing-hero-bg {
+  background: linear-gradient(135deg, #0c1526, #101a2b, #1e1b4b) !important;
+}
+
+/* Dark mode hover shadow for interactive cards. */
+.dark .interactive-card:hover {
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- Smart interactive text ---------- */
+.interactive-text {
+  transition: color 0.25s ease, letter-spacing 0.25s ease, text-shadow 0.25s ease;
+}
+
+.interactive-text:hover {
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 18px rgba(59, 130, 246, 0.35);
+}
+
+.interactive-heading {
+  transition: transform 0.3s ease, text-shadow 0.3s ease, letter-spacing 0.3s ease;
+  display: inline-block;
+}
+
+.interactive-heading:hover {
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 24px rgba(99, 102, 241, 0.45);
+  transform: translateY(-2px);
+}
+
+/* Landing page 3D scene. */
+.scene-3d {
+  perspective: 900px;
+}
+
+.cube {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  transform-style: preserve-3d;
+  animation: rotateCube 12s linear infinite;
+}
+
+.cube .face {
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #fff;
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.35);
+  backface-visibility: hidden;
+}
+
+.cube .front  { transform: translateZ(80px); }
+.cube .back   { transform: rotateY(180deg) translateZ(80px); }
+.cube .right  { transform: rotateY(90deg) translateZ(80px); }
+.cube .left   { transform: rotateY(-90deg) translateZ(80px); }
+.cube .top    { transform: rotateX(90deg) translateZ(80px); }
+.cube .bottom { transform: rotateX(-90deg) translateZ(80px); }
+
+@keyframes rotateCube {
+  from { transform: rotateX(0deg) rotateY(0deg); }
+  to   { transform: rotateX(360deg) rotateY(360deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%      { transform: translateY(-18px); }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50%      { transform: translateY(-12px); }
+}
+
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-float-slow { animation: floatSlow 8s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-fade-in,
+  .animate-grow-bar,
+  .animate-pop {
+    animation: none;
+  }
+}

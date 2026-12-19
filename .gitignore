@@ -1,0 +1,18 @@
+# Node modules
+node_modules/
+backend/node_modules/
+saas-project/node_modules/
+
+# Environment variables - never commit these
+backend/.env
+
+# Build output
+saas-project/dist/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
